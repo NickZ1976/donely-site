@@ -5,33 +5,347 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donely: Quotes &amp; Invoices for service pros</title>
 <meta name="description" content="Quote by voice, prove your work with before & after photos, get paid on the spot. Built for detailers, cleaners, pressure washers, lawn care and handymen.">
+<meta property="og:title" content="Donely: Quotes & Invoices">
+<meta property="og:description" content="Quote by voice. Prove the work. Get paid on the spot.">
+<meta property="og:image" content="https://getdonely.app/icon.png">
+<meta name="theme-color" content="#f6faf8">
 <link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="bar">
+
+<!-- Shared paint for the illustrations -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="pav-clean" width="120" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-14) scale(.85)">
+      <rect width="120" height="60" fill="#b8ad9c"/>
+      <rect x="2" y="2" width="56" height="26" rx="3" fill="#e6ddcd"/>
+      <rect x="62" y="2" width="56" height="26" rx="3" fill="#ded3c1"/>
+      <rect x="-28" y="32" width="56" height="26" rx="3" fill="#ded3c1"/>
+      <rect x="32" y="32" width="56" height="26" rx="3" fill="#e9e1d3"/>
+      <rect x="92" y="32" width="56" height="26" rx="3" fill="#ded3c1"/>
+    </pattern>
+    <pattern id="pav-dirty" width="120" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-14) scale(.85)">
+      <rect width="120" height="60" fill="#4b5a2f"/>
+      <rect x="2" y="2" width="56" height="26" rx="3" fill="#8f8572"/>
+      <rect x="62" y="2" width="56" height="26" rx="3" fill="#857a66"/>
+      <rect x="-28" y="32" width="56" height="26" rx="3" fill="#857a66"/>
+      <rect x="32" y="32" width="56" height="26" rx="3" fill="#938976"/>
+      <rect x="92" y="32" width="56" height="26" rx="3" fill="#857a66"/>
+      <circle cx="20" cy="30" r="3" fill="#5f7a2c"/><circle cx="90" cy="31" r="2.5" fill="#6b8a33"/><circle cx="60" cy="14" r="2" fill="#5f7a2c"/>
+    </pattern>
+    <pattern id="grass" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#7db356"/>
+      <path d="M3 14l2-7M9 15l1-8M13 13l2-6" stroke="#669c41" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="grass-dry" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#9a9a55"/>
+      <path d="M3 14l2-7M9 15l1-8M13 13l2-6" stroke="#85844a" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="deck-clean" width="400" height="44" patternUnits="userSpaceOnUse">
+      <rect width="400" height="44" fill="#6e3f22"/>
+      <rect y="2" width="400" height="40" fill="#b5703e"/>
+      <path d="M0 14h400M0 30h400" stroke="#a5622f" stroke-width="2" opacity=".5"/>
+    </pattern>
+    <pattern id="deck-dirty" width="400" height="44" patternUnits="userSpaceOnUse">
+      <rect width="400" height="44" fill="#3b3a33"/>
+      <rect y="2" width="400" height="40" fill="#8a8579"/>
+      <path d="M0 14h400M0 30h400" stroke="#77736a" stroke-width="2" opacity=".6"/>
+    </pattern>
+    <pattern id="siding-clean" width="400" height="36" patternUnits="userSpaceOnUse">
+      <rect width="400" height="36" fill="#e8eef0"/>
+      <rect y="30" width="400" height="6" fill="#c6d0d4"/>
+    </pattern>
+    <pattern id="siding-dirty" width="400" height="36" patternUnits="userSpaceOnUse">
+      <rect width="400" height="36" fill="#b9bfa8"/>
+      <rect y="30" width="400" height="6" fill="#7f8a5d"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="soft2"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="site"><div class="bar">
   <a class="brand" href="./"><img src="icon.png" alt="">Donely</a>
-  <nav><a href="support">Support</a><a href="privacy">Privacy</a></nav>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="support">Support</a>
+    <a class="pill" href="#pricing">Coming soon</a>
+  </nav>
 </div></header>
-<main>
+
 <section class="hero">
-  <img src="icon.png" alt="Donely app icon">
-  <h1>Done. Proven. Paid.</h1>
-  <p class="lead">Quote by voice, prove your work with before &amp; after photos, and get paid on the spot.</p>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">For service pros on the go</span>
+      <h1 class="display">Done. Proven.<br><span>Paid.</span></h1>
+      <p class="lead">Quote by voice, prove your work with before &amp; after photos, and get paid before you leave the driveway.</p>
+      <div class="cta-row">
+        <span class="store-badge" aria-label="Coming soon to the App Store">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+          <span><small>Coming soon to</small><b>iPhone</b></span>
+        </span>
+        <span class="cta-note">Free to start. No account needed.</span>
+      </div>
+      <div class="trust"><span>No ads, no tracking</span><span>Works in 6 languages</span><span>Your data in your iCloud</span></div>
+    </div>
+
+    <div class="stage">
+      <div class="phone" aria-label="Donely estimate screen">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sb"><span>9:41</span><i>▮▮▮</i></div>
+          <div class="nav"><span class="btn">Close</span><b>EST-0012</b><span class="btn">PDF</span></div>
+          <div class="sec">
+            <h6>Sarah Kim · 1840 Oak Ave</h6>
+            <div class="group">
+              <div class="row"><span><b>Driveway Cleaning</b><small>1 driveway</small></span><b>$175.00</b></div>
+              <div class="row"><span><b>House Soft Wash</b><small>1 house</small></span><b>$375.00</b></div>
+              <div class="row new"><span><b>Patio Cleaning</b><small>1 patio</small></span><b>$120.00</b></div>
+            </div>
+          </div>
+          <div class="mic"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span> Listening…</div>
+          <div class="sec" style="margin-top:12px">
+            <div class="group">
+              <div class="row"><span>Subtotal</span><span>$670.00</span></div>
+              <div class="row"><span>Deposit</span><span style="color:var(--green)">None</span></div>
+              <div class="row total"><b>Total</b><b>$670.00</b></div>
+            </div>
+          </div>
+          <div class="bar2"><span class="a">Approve</span><span class="b">Send</span></div>
+        </div>
+      </div>
+      <div class="float f1"><span class="dot" style="background:#e3f6ea">🎙️</span><span>“Patio, one twenty”<small>Spoken. Added.</small></span></div>
+      <div class="float f2"><span class="dot" style="background:#fff1e2">✅</span><span>Sarah approved<small>by text · 2:14 PM</small></span></div>
+      <div class="float f3"><span class="dot" style="background:#e1f0f1">💵</span><span>Paid $670.00<small>Zelle · just now</small></span></div>
+    </div>
+  </div>
 </section>
 
-<div class="features">
-  <div><strong>Quote by voice</strong>Say the items and prices in your own language. Your client gets a clean English estimate.</div>
-  <div><strong>Before &amp; after proof</strong>The camera lines up your “after” shot with the “before”. Every photo is stamped with time and place.</div>
-  <div><strong>Get paid on the spot</strong>Send the invoice by text. Clients pay you with Zelle, Venmo, Cash App or PayPal.</div>
-  <div><strong>Win the next job</strong>Turn your before &amp; after photos into a short video for Instagram, TikTok or Facebook.</div>
-</div>
+<section class="trades">
+  <div class="wrap">
+    <span class="chip"><em>🚗</em>Mobile detailing</span>
+    <span class="chip"><em>💦</em>Pressure washing</span>
+    <span class="chip"><em>🧽</em>House cleaning</span>
+    <span class="chip"><em>🌿</em>Lawn care</span>
+    <span class="chip"><em>🛠️</em>Handyman</span>
+    <span class="chip"><em>🪟</em>Window cleaning</span>
+  </div>
+</section>
 
-<p>Built for mobile detailers, cleaners, pressure washers, lawn care pros and handymen. Your data stays on your iPhone and in your own iCloud. No ads, no tracking.</p>
-<p class="muted">Coming soon to the App Store for iPhone.</p>
-</main>
-<footer><div class="bar">
-  <span>© 2026 Donely</span><a href="support">Support</a><a href="privacy">Privacy Policy</a><a href="mailto:support@getdonely.app">support@getdonely.app</a>
+<section class="feature" id="features">
+  <div class="wrap">
+    <div class="text reveal">
+      <span class="eyebrow">Quote by voice</span>
+      <h2 class="title">Say it in your language. Send it in English.</h2>
+      <p>Tap the mic and say what you'll do and what it costs. Donely writes the line items, adds them up and turns them into a clean English estimate your client can approve on the spot.</p>
+      <ul class="ticks">
+        <li>English, Español, 中文, Português, 한국어, Tiếng Việt</li>
+        <li>Client signs on your phone, or approves by text</li>
+        <li>Turn an approved estimate into an invoice in one tap</li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <div class="speech"><small><span class="wave" style="height:12px"><i style="background:var(--green)"></i><i style="background:var(--green)"></i><i style="background:var(--green)"></i></span> Hablando en español</small>“Lavado de entrada, ciento setenta y cinco. Y el patio, ciento veinte.”</div>
+      <div class="arrow-down">↓</div>
+      <div class="doc-card">
+        <div class="hd"><b>ESTIMATE</b><span class="muted">EST-0012</span></div>
+        <div class="ln"><span>Driveway Cleaning</span><span>$175.00</span></div>
+        <div class="ln"><span>Patio Cleaning</span><span>$120.00</span></div>
+        <div class="ln t"><span>Total</span><span>$295.00</span></div>
+      </div>
+      <div class="langs"><span>English</span><span>Español</span><span>中文</span><span>Português</span><span>한국어</span><span>Tiếng Việt</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip">
+  <div class="wrap">
+    <div class="text reveal">
+      <span class="eyebrow">Before &amp; after proof</span>
+      <h2 class="title">Photos that settle every “it was like that already”.</h2>
+      <p>Shoot the before. When you're done, Donely lays a faint copy over the camera so the after lines up exactly. Every shot is stamped with the time and place.</p>
+      <ul class="ticks">
+        <li>Ghost overlay for perfectly matched shots</li>
+        <li>Time and location stamp on every photo</li>
+        <li>Proof photos go right into the invoice</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="ba" id="ba" style="--split:52%" role="slider" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" tabindex="0">
+        <svg class="after" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="320" fill="url(#pav-clean)"/>
+          <path d="M0 0h400v54C300 70 120 44 0 62z" fill="url(#grass)"/>
+          <rect width="400" height="320" fill="url(#shine)"/>
+        </svg>
+        <svg class="before" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="320" fill="url(#pav-dirty)"/>
+          <ellipse cx="150" cy="190" rx="70" ry="38" fill="#2c2a24" opacity=".55" filter="url(#soft)"/>
+          <ellipse cx="300" cy="250" rx="90" ry="50" fill="#3d4a22" opacity=".5" filter="url(#soft)"/>
+          <ellipse cx="250" cy="130" rx="40" ry="18" fill="#1f1d18" opacity=".55" filter="url(#soft2)"/>
+          <ellipse cx="80" cy="280" rx="60" ry="30" fill="#4a3c28" opacity=".45" filter="url(#soft)"/>
+          <path d="M0 0h400v54C300 70 120 44 0 62z" fill="url(#grass-dry)"/>
+        </svg>
+        <div class="handle"></div>
+        <span class="tag b">BEFORE</span><span class="tag a">AFTER</span>
+        <div class="stamp"><b>Driveway</b>Dec 3, 2026 · 2:14 PM · Riverside, CA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="wrap">
+    <div class="text reveal">
+      <span class="eyebrow">Get paid on the spot</span>
+      <h2 class="title">Send the invoice by text. Get paid before you pack up.</h2>
+      <p>Your client gets a tidy invoice with buttons for the apps they already use. No card reader, no fees from us, no chasing.</p>
+      <ul class="ticks">
+        <li>Zelle, Venmo, Cash App, PayPal and more</li>
+        <li>Deposits, discounts and sales tax built in</li>
+        <li>Gentle reminders for unpaid invoices</li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <div class="msgs">
+        <div class="who"><b>Sarah Kim</b>Text Message · Today 4:10 PM</div>
+        <div class="bubble me">All done! Here's your invoice. Thanks Sarah 🙏</div>
+        <div class="inv">
+          <div class="top"><span>Invoice INV-0012</span><b>$670.00</b></div>
+          <div class="pay"><span>Zelle</span><span>Venmo</span><span>Cash App</span><span>PayPal</span></div>
+        </div>
+        <div class="bubble them">Looks amazing!! Sent it on Zelle 🙌</div>
+        <div class="paid">● Marked paid · $670.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip">
+  <div class="wrap">
+    <div class="text reveal">
+      <span class="eyebrow">Win the next job</span>
+      <h2 class="title">Your best work, ready for Instagram.</h2>
+      <p>Turn any before &amp; after into a short vertical video for Instagram, TikTok or Facebook, with your logo, name and number on it.</p>
+      <ul class="ticks">
+        <li>One tap from photos to video</li>
+        <li>Your branding on every share (Pro)</li>
+        <li>Save to Photos or post straight away</li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <div class="reels">
+        <div class="reel"><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><rect width="90" height="80" fill="url(#deck-dirty)"/><rect y="80" width="90" height="80" fill="url(#deck-clean)"/><rect y="79" width="90" height="2" fill="#fff"/></svg><div class="play"><i>▶</i></div><span class="lbl">Deck</span></div>
+        <div class="reel"><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><rect width="90" height="80" fill="url(#pav-dirty)"/><rect y="80" width="90" height="80" fill="url(#pav-clean)"/><rect y="79" width="90" height="2" fill="#fff"/></svg><div class="play"><i>▶</i></div><span class="lbl">Driveway</span></div>
+        <div class="reel"><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><rect width="90" height="80" fill="url(#siding-dirty)"/><rect y="80" width="90" height="80" fill="url(#siding-clean)"/><rect y="79" width="90" height="2" fill="#fff"/></svg><div class="play"><i>▶</i></div><span class="lbl">Siding</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <span class="eyebrow">Pricing</span>
+    <h2 class="title">Start free. Upgrade when you're busy.</h2>
+    <p class="lead">Every plan includes voice quotes, proof photos, invoices and payment links.</p>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <p>For getting started.</p>
+        <ul><li>5 estimates or invoices a month</li><li>20 before &amp; after sets</li><li>5 videos a month</li><li>“Made with Donely” mark</li></ul>
+      </div>
+      <div class="plan reveal">
+        <h3>Pro Monthly</h3>
+        <div class="price">$11.99<small> / month</small></div>
+        <p>Cancel anytime.</p>
+        <ul><li>No monthly limits</li><li>Your logo, name and phone</li><li>Everything in Free</li></ul>
+      </div>
+      <div class="plan best reveal">
+        <span class="badge">Save 30%</span>
+        <h3>Pro Yearly</h3>
+        <div class="price">$99.99<small> / year</small></div>
+        <p>About $8.33 a month.</p>
+        <ul><li>No monthly limits</li><li>Your logo, name and phone</li><li>Everything in Free</li></ul>
+      </div>
+      <div class="plan reveal">
+        <h3>Lifetime</h3>
+        <div class="price">$249.99</div>
+        <p>Pay once, keep Pro forever.</p>
+        <ul><li>No monthly limits</li><li>Your logo, name and phone</li><li>All future updates</li></ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:18px">Prices in USD. Subscriptions are billed through the App Store and renew until cancelled.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="reveal"><div class="ic">🔒</div><h3>No account. No servers.</h3><p>Open the app and start working. There's nothing to sign up for.</p></div>
+    <div class="reveal"><div class="ic">☁️</div><h3>Your data, your iCloud.</h3><p>Clients, jobs and photos live on your iPhone and in your own private iCloud.</p></div>
+    <div class="reveal"><div class="ic">🚫</div><h3>No ads. No tracking.</h3><p>We don't collect, sell or even see your data. <a href="privacy" style="color:var(--mint)">Privacy Policy</a></p></div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img src="icon.png" alt="Donely app icon">
+    <h2 class="title">Finish the job. Get paid. Go home.</h2>
+    <p class="lead">Donely is coming soon to the App Store for iPhone.</p>
+    <div class="cta-row"><a class="store-badge" href="mailto:support@getdonely.app?subject=Donely%20launch"><span><small>Questions?</small><b>support@getdonely.app</b></span></a></div>
+  </div>
+</section>
+
+<footer class="site"><div class="bar">
+  <a class="brand" href="./"><img src="icon.png" alt="">Donely</a>
+  <a href="support">Support</a><a href="privacy">Privacy Policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a><span>© 2026 Donely</span>
 </div></footer>
+
+<script>
+  // Before/after slider: drag, tap or use arrow keys.
+  (function () {
+    const ba = document.getElementById('ba');
+    const tags = ba.querySelectorAll('.tag');
+    let dragging = false;
+    function set(pct) {
+      pct = Math.max(0, Math.min(100, pct));
+      ba.style.setProperty('--split', pct + '%');
+      ba.setAttribute('aria-valuenow', Math.round(pct));
+      tags[0].style.opacity = pct > 15 ? 1 : 0;
+      tags[1].style.opacity = pct < 85 ? 1 : 0;
+    }
+    function fromEvent(e) { const r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+    ba.addEventListener('pointerdown', e => { dragging = true; ba.setPointerCapture(e.pointerId); fromEvent(e); });
+    ba.addEventListener('pointermove', e => { if (dragging) fromEvent(e); });
+    ba.addEventListener('pointerup', () => { dragging = false; });
+    ba.addEventListener('keydown', e => {
+      const v = parseFloat(ba.getAttribute('aria-valuenow'));
+      if (e.key === 'ArrowLeft') { set(v - 5); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { set(v + 5); e.preventDefault(); }
+    });
+    // A gentle hint sweep the first time it scrolls into view.
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      io.disconnect();
+      let t0 = null;
+      function step(t) { if (dragging) return; t0 ??= t; const k = (t - t0) / 1800; if (k > 1) { set(52); return; } set(52 + Math.sin(k * Math.PI * 2) * 30); requestAnimationFrame(step); }
+      setTimeout(() => requestAnimationFrame(step), 500);
+    }), { threshold: 0.6 });
+    io.observe(ba);
+  })();
+
+  // Fade sections in as they scroll into view.
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.15 });
+    els.forEach(e => io.observe(e));
+  })();
+</script>
 </body>
 </html>

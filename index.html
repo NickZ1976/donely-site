@@ -125,17 +125,18 @@
     </div>
     <div class="reveal">
       <div class="ba-tabs" role="tablist" aria-label="Choose a job">
-        <button role="tab" aria-selected="true" data-pair="driveway" data-label="Driveway" data-stamp="Dec 3, 2026 · 2:14 PM · Riverside, CA">Driveway</button>
-        <button role="tab" aria-selected="false" data-pair="deck" data-label="Deck" data-stamp="Nov 18, 2026 · 10:42 AM · Austin, TX">Deck</button>
-        <button role="tab" aria-selected="false" data-pair="siding" data-label="Siding" data-stamp="Nov 9, 2026 · 3:05 PM · Charlotte, NC">Siding</button>
-        <button role="tab" aria-selected="false" data-pair="car" data-label="Back seat" data-stamp="Oct 30, 2026 · 1:20 PM · Phoenix, AZ">Car interior</button>
+        <button role="tab" aria-selected="true" data-pair="carwash" data-label="Sedan" data-work="a hand wash" data-stamp="Dec 2, 2026 · 11:08 AM · Phoenix, AZ">Car wash</button>
+        <button role="tab" aria-selected="false" data-pair="driveway" data-label="Driveway" data-work="pressure washing" data-stamp="Dec 3, 2026 · 2:14 PM · Riverside, CA">Pressure washing</button>
+        <button role="tab" aria-selected="false" data-pair="cleaning" data-label="Kitchen" data-work="a deep clean" data-stamp="Nov 21, 2026 · 9:35 AM · Austin, TX">House cleaning</button>
+        <button role="tab" aria-selected="false" data-pair="improve" data-label="Living room wall" data-work="patch and paint" data-stamp="Nov 14, 2026 · 4:50 PM · Charlotte, NC">Home improvement</button>
+        <button role="tab" aria-selected="false" data-pair="lawn" data-label="Front yard" data-work="mowing and cleanup" data-stamp="Oct 28, 2026 · 8:15 AM · Plano, TX">Lawn &amp; garden</button>
       </div>
       <div class="ba" id="ba" style="--split:52%" role="slider" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" tabindex="0">
-        <img class="after" src="img/driveway-after.jpg" alt="Driveway after pressure washing" width="1200" height="960" loading="lazy" draggable="false">
-        <img class="before" src="img/driveway-before.jpg" alt="Driveway before pressure washing" width="1200" height="960" loading="lazy" draggable="false">
+        <img class="after" src="img/carwash-after.jpg" alt="Sedan after a hand wash" width="1200" height="960" loading="lazy" draggable="false">
+        <img class="before" src="img/carwash-before.jpg" alt="Sedan before a hand wash" width="1200" height="960" loading="lazy" draggable="false">
         <div class="handle"></div>
         <span class="tag b">BEFORE</span><span class="tag a">AFTER</span>
-        <div class="stamp"><b>Driveway</b><span>Dec 3, 2026 · 2:14 PM · Riverside, CA</span></div>
+        <div class="stamp"><b>Sedan</b><span>Dec 2, 2026 · 11:08 AM · Phoenix, AZ</span></div>
       </div>
     </div>
   </div>
@@ -287,13 +288,13 @@
       tabs.forEach(o => o.setAttribute('aria-selected', o === t));
       const k = t.dataset.pair;
       imgA.src = `img/${k}-after.jpg`; imgB.src = `img/${k}-before.jpg`;
-      imgA.alt = `${t.dataset.label} after cleaning`; imgB.alt = `${t.dataset.label} before cleaning`;
+      imgA.alt = `${t.dataset.label} after ${t.dataset.work}`; imgB.alt = `${t.dataset.label} before ${t.dataset.work}`;
       ba.querySelector('.stamp b').textContent = t.dataset.label;
       ba.querySelector('.stamp span').textContent = t.dataset.stamp;
       set(52);
     }));
     // Warm the other pairs once the slider is near.
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); ['deck','siding','car'].forEach(k => ['before','after'].forEach(v => { new Image().src = `img/${k}-${v}.jpg`; })); } }, { rootMargin: '400px' }).observe(ba);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); ['driveway','cleaning','improve','lawn'].forEach(k => ['before','after'].forEach(v => { new Image().src = `img/${k}-${v}.jpg`; })); } }, { rootMargin: '400px' }).observe(ba);
   })();
 
   // Fade sections in as they scroll into view.
